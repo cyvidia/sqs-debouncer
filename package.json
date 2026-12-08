@@ -37,7 +37,7 @@
     }
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "clean": "rm -fr dist/*",
@@ -53,97 +53,7 @@
     "generate-docs": "typedoc",
     "prepare": "npm run build"
   },
-  "release": {
-    "branches": [
-      "main",
-      {
-        "name": "canary",
-        "prerelease": true
-      }
-    ],
-    "plugins": [
-      [
-        "@semantic-release/commit-analyzer",
-        {
-          "preset": "conventionalcommits",
-          "releaseRules": [
-            {
-              "type": "breaking",
-              "release": "major"
-            },
-            {
-              "type": "feat",
-              "release": "minor"
-            },
-            {
-              "type": "chore",
-              "release": "patch"
-            },
-            {
-              "type": "fix",
-              "release": "patch"
-            },
-            {
-              "type": "docs",
-              "release": "patch"
-            },
-            {
-              "type": "refactor",
-              "release": "patch"
-            },
-            {
-              "type": "test",
-              "release": "patch"
-            }
-          ]
-        }
-      ],
-      [
-        "@semantic-release/release-notes-generator",
-        {
-          "preset": "conventionalcommits",
-          "presetConfig": {
-            "types": [
-              {
-                "type": "feat",
-                "section": "Features"
-              },
-              {
-                "type": "fix",
-                "section": "Bug Fixes"
-              },
-              {
-                "type": "chore",
-                "section": "Chores"
-              },
-              {
-                "type": "docs",
-                "section": "Documentation"
-              },
-              {
-                "type": "refactor",
-                "section": "Refactors"
-              },
-              {
-                "type": "test",
-                "section": "Tests"
-              }
-            ]
-          }
-        }
-      ],
-      "@semantic-release/changelog",
-      "@semantic-release/github",
-      "@semantic-release/npm"
-    ]
-  },
   "devDependencies": {
-    "@semantic-release/changelog": "^6.0.3",
-    "@semantic-release/commit-analyzer": "^12.0.0",
-    "@semantic-release/git": "^10.0.1",
-    "@semantic-release/github": "^10.0.5",
-    "@semantic-release/npm": "^12.0.1",
-    "@semantic-release/release-notes-generator": "^13.0.0",
     "@types/chai": "^4.3.16",
     "@types/chai-sorted": "^0.2.3",
     "@types/mocha": "^10.0.6",
@@ -152,10 +62,8 @@
     "c8": "^9.1.0",
     "chai": "^5.1.1",
     "chai-sorted": "^0.2.0",
-    "conventional-changelog-conventionalcommits": "^7.0.2",
     "mocha": "^10.4.0",
     "prettier": "^3.2.5",
-    "semantic-release": "^23.1.1",
     "sinon": "^18.0.0",
     "ts-node": "^10.9.2",
     "typedoc": "^0.25.13",
@@ -182,5 +90,11 @@
     ],
     "sourceMap": true,
     "instrument": true
+  },
+  "overrides": {
+    "serialize-javascript": "^7.1.5",
+    "typedoc": {
+      "minimatch": "^5.1.9"
+    }
   }
 }
